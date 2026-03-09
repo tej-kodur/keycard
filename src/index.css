@@ -1,0 +1,132 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/* ── Base ─────────────────────────────────────────────── */
+@layer base {
+  *, *::before, *::after { box-sizing: border-box; }
+  html { scroll-behavior: smooth; }
+  body {
+    font-family: 'DM Sans', system-ui, sans-serif;
+    color: #2C3E50;
+    background-color: #F7FAFB;
+    -webkit-font-smoothing: antialiased;
+  }
+  h1, h2, h3, h4, h5 { font-family: 'Outfit', system-ui, sans-serif; }
+}
+
+/* ── Custom utilities ─────────────────────────────────── */
+@layer utilities {
+  .text-gradient {
+    background: linear-gradient(135deg, #1A7A6E 0%, #2DC5B5 100%);
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+  }
+  .bg-gradient-hero {
+    background: linear-gradient(135deg, #0D2545 0%, #0E3A5A 60%, #0D2545 100%);
+  }
+  .border-gradient {
+    border-image: linear-gradient(90deg, #1A7A6E, #2DC5B5) 1;
+  }
+}
+
+/* ── Animations ───────────────────────────────────────── */
+@keyframes float {
+  0%, 100% { transform: translateY(0px); }
+  50% { transform: translateY(-12px); }
+}
+@keyframes pulse-slow {
+  0%, 100% { opacity: 0.06; }
+  50% { opacity: 0.12; }
+}
+@keyframes fade-up {
+  from { opacity: 0; transform: translateY(20px); }
+  to { opacity: 1; transform: translateY(0); }
+}
+
+.animate-float { animation: float 6s ease-in-out infinite; }
+.animate-float-delay { animation: float 6s ease-in-out 2s infinite; }
+.animate-pulse-slow { animation: pulse-slow 4s ease-in-out infinite; }
+.animate-fade-up { animation: fade-up 0.6s ease-out forwards; }
+
+/* ── Component classes ────────────────────────────────── */
+@layer components {
+  .btn-primary {
+    @apply inline-flex items-center gap-2 bg-teal text-white font-display font-semibold
+           px-6 py-3 rounded-lg hover:bg-teal-dark transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2;
+  }
+  .btn-secondary {
+    @apply inline-flex items-center gap-2 border-2 border-teal text-teal font-display font-semibold
+           px-6 py-3 rounded-lg hover:bg-teal hover:text-white transition-all duration-200
+           focus:outline-none focus:ring-2 focus:ring-teal focus:ring-offset-2;
+  }
+  .btn-outline-white {
+    @apply inline-flex items-center gap-2 border-2 border-white/60 text-white font-display font-semibold
+           px-6 py-3 rounded-lg hover:bg-white/10 hover:border-white transition-all duration-200;
+  }
+  .card {
+    @apply bg-white rounded-xl border border-gray-100 shadow-card hover:shadow-card-hover
+           transition-all duration-300;
+  }
+  .card-hover-teal {
+    @apply card hover:border-l-4 hover:border-l-teal hover:translate-x-0.5;
+  }
+  .section-container {
+    @apply max-w-6xl mx-auto px-4 sm:px-6 lg:px-8;
+  }
+  .section-py {
+    @apply py-16 md:py-20;
+  }
+  .input-field {
+    @apply w-full border border-gray-200 rounded-lg px-4 py-3 font-body text-slate
+           focus:outline-none focus:ring-2 focus:ring-teal/40 focus:border-teal
+           placeholder:text-muted/60 transition-colors duration-200 bg-white;
+  }
+  .label {
+    @apply block text-sm font-display font-semibold text-navy mb-1.5;
+  }
+  .badge {
+    @apply inline-flex items-center text-xs font-display font-semibold uppercase tracking-wider
+           px-3 py-1 rounded-full;
+  }
+  .section-tag {
+    @apply text-teal font-display font-semibold text-sm uppercase tracking-widest;
+  }
+  .section-title {
+    @apply font-display font-black text-3xl md:text-4xl text-navy leading-tight;
+  }
+  .section-sub {
+    @apply font-body text-muted text-lg leading-relaxed;
+  }
+}
+
+/* ── Navbar ──────────────────────────────────────────── */
+.nav-link {
+  position: relative;
+  color: rgba(255,255,255,0.8);
+  font-family: 'DM Sans', sans-serif;
+  font-size: 0.9rem;
+  font-weight: 500;
+  transition: color 0.2s;
+  text-decoration: none;
+}
+.nav-link:hover, .nav-link.active { color: #2DC5B5; }
+.nav-link::after {
+  content: '';
+  position: absolute;
+  bottom: -2px; left: 0;
+  width: 0; height: 2px;
+  background: #2DC5B5;
+  transition: width 0.2s;
+}
+.nav-link:hover::after, .nav-link.active::after { width: 100%; }
+
+/* ── Hero decorative circles ─────────────────────────── */
+.hero-circle {
+  position: absolute;
+  border-radius: 50%;
+  background: radial-gradient(circle, rgba(45,197,181,0.12) 0%, transparent 70%);
+  pointer-events: none;
+}
